@@ -1,0 +1,152 @@
+# 模型配置文件
+
+# 作者：五更琉璃
+# 日期：2025年9月7日
+
+# 模型选择
+model:
+  # 推荐的中文模型
+  chinese:
+    name: "chatglm2-6b"
+    path: "THUDM/chatglm2-6b"
+    type: "causal_lm"
+    cache_dir: "models/pretrained/chatglm2-6b"
+    
+  # 推荐的英文模型  
+  english:
+    name: "distilgpt2"
+    path: "distilgpt2"
+    type: "causal_lm"
+    cache_dir: "models/pretrained/distilgpt2"
+    
+  # 多语言模型
+  multilingual:
+    name: "bloom-7b"
+    path: "bigscience/bloom-7b1"
+    type: "causal_lm"
+    cache_dir: "models/pretrained/bloom-7b1"
+
+# 模型加载配置
+loading:
+  device_map: "auto"
+  torch_dtype: "float16"
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: true
+
+# 推理配置
+inference:
+  max_length: 2048
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.1
+  do_sample: true
+
+# 训练配置
+training:
+  # 基础训练参数
+  learning_rate: 5e-5
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  num_epochs: 3
+  warmup_steps: 100
+  weight_decay: 0.01
+  
+  # 优化器配置
+  optimizer: "adamw"
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1e-8
+  
+  # 学习率调度
+  lr_scheduler: "cosine"
+  num_warmup_steps: 100
+  
+  # 梯度裁剪
+  max_grad_norm: 1.0
+  
+  # 保存配置
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+  
+  # 输出目录
+  output_dir: "models/finetuned"
+  logging_dir: "logs"
+
+# 数据配置
+data:
+  # 数据路径
+  train_file: "data/processed/train.jsonl"
+  validation_file: "data/processed/validation.jsonl"
+  test_file: "data/processed/test.jsonl"
+  
+  # 数据集下载路径
+  dataset_cache_dir: "data/raw"
+  processed_cache_dir: "data/processed"
+  
+  # 数据处理
+  max_length: 512
+  padding: "max_length"
+  truncation: true
+  
+  # 数据分割
+  train_ratio: 0.8
+  validation_ratio: 0.1
+  test_ratio: 0.1
+
+# RLHF配置
+rlhf:
+  # 奖励模型
+  reward_model:
+    name: "reward_model"
+    learning_rate: 1e-5
+    batch_size: 8
+    
+  # PPO配置
+  ppo:
+    learning_rate: 1e-6
+    batch_size: 4
+    ppo_epochs: 4
+    cliprange: 0.2
+    vf_coef: 0.1
+    ent_coef: 0.01
+    
+  # 生成配置
+  generation:
+    max_length: 256
+    temperature: 0.7
+    top_p: 0.9
+    num_responses: 4
+
+# 评估配置
+evaluation:
+  # 评估指标
+  metrics:
+    - "perplexity"
+    - "bleu"
+    - "rouge"
+    - "accuracy"
+    
+  # 评估数据集
+  datasets:
+    - "data/processed/test.jsonl"
+    
+  # 评估配置
+  batch_size: 8
+  max_length: 512
+
+# 硬件配置
+hardware:
+  # GPU配置
+  gpu_memory_fraction: 0.9
+  allow_growth: true
+  
+  # 多GPU配置
+  multi_gpu: false
+  device_ids: [0]
+  
+  # 混合精度训练
+  fp16: true
+  bf16: false

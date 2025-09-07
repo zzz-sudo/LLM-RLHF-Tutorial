@@ -1,0 +1,113 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth
+*.pt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Wandb (排除wandb文件)
+wandb/
+.wandb/
+
+# MLflow
+mlruns/
+
+# Model files (排除大文件，但保留目录结构)
+models/pretrained/*
+!models/pretrained/.gitkeep
+models/finetuned/*
+!models/finetuned/.gitkeep
+models/improved/*
+!models/improved/.gitkeep
+models/rlhf/*
+!models/rlhf/.gitkeep
+models/feedback_trained/*
+!models/feedback_trained/.gitkeep
+
+# 排除大文件
+*.safetensors
+*.pt
+*.bin
+*.pth
+*.h5
+*.ckpt
+*.pkl
+*.pickle
+
+# 排除训练日志和检查点
+runs/
+checkpoints/
+checkpoint-*/
+*.tfevents.*
+
+# Data files (排除数据文件)
+data/raw/
+data/processed/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Anaconda
+anaconda_projects/
+
+# Gradio
+.gradio/
+flagged/
+
+# Deployment
+deployment/
